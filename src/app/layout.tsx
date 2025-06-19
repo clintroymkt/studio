@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Veracity Vigil',
+  title: 'Defacto',
   description: 'AI-powered fake news detection and analysis.',
 };
 

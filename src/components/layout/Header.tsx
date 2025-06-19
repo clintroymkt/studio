@@ -6,7 +6,7 @@ export default function Header() {
       <div className="flex items-center gap-3 mb-2">
         <ShieldCheck className="w-12 h-12 text-primary" />
         <h1 className="text-4xl font-bold tracking-tight md:text-5xl font-headline text-primary">
-          Veracity Vigil
+          Defacto
         </h1>
       </div>
       <p className="text-lg text-muted-foreground">

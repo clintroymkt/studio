@@ -119,7 +119,7 @@ export default function VeracityVigilPage() {
         )}
       </main>
       <footer className="py-10 mt-16 text-center text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} Veracity Vigil. Harnessing AI for clarity.</p>
+        <p>&copy; {new Date().getFullYear()} Defacto. Harnessing AI for clarity.</p>
       </footer>
     </div>
   );
