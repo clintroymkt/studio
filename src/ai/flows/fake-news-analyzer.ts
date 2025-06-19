@@ -1,0 +1,64 @@
+'use server';
+
+/**
+ * @fileOverview A fake news analyzer AI agent.
+ *
+ * - analyzeContent - A function that handles the content analysis process.
+ * - AnalyzeContentInput - The input type for the analyzeContent function.
+ * - AnalyzeContentOutput - The return type for the analyzeContent function.
+ */
+
+import {ai} from '@/ai/genkit';
+import {z} from 'genkit';
+
+const AnalyzeContentInputSchema = z.object({
+  content: z.string().describe('The content to analyze for fake news.'),
+  topic: z.string().describe('The topic of the content.'),
+});
+export type AnalyzeContentInput = z.infer<typeof AnalyzeContentInputSchema>;
+
+const AnalyzeContentOutputSchema = z.object({
+  veracityAssessment: z
+    .string()
+    .describe(
+      'An assessment of the veracity of the content, highlighting potential biases, inconsistencies, and unsubstantiated claims.'
+    ),
+  likelihoodOfFakeNews: z
+    .string()
+    .describe('An assessment of the likelihood that the content is fake news.'),
+});
+export type AnalyzeContentOutput = z.infer<typeof AnalyzeContentOutputSchema>;
+
+export async function analyzeContent(input: AnalyzeContentInput): Promise<AnalyzeContentOutput> {
+  return analyzeContentFlow(input);
+}
+
+const prompt = ai.definePrompt({
+  name: 'analyzeContentPrompt',
+  input: {schema: AnalyzeContentInputSchema},
+  output: {schema: AnalyzeContentOutputSchema},
+  prompt: `You are an expert fact-checker and investigative journalist.
+
+You will analyze the provided content related to the topic and assess its veracity.
+Highlight any potential biases, inconsistencies, and unsubstantiated claims.
+
+Based on your analysis, determine the likelihood that the content is fake news.
+
+Topic: {{{topic}}}
+Content: {{{content}}}
+
+Veracity Assessment:
+Likelihood of Fake News:`,
+});
+
+const analyzeContentFlow = ai.defineFlow(
+  {
+    name: 'analyzeContentFlow',
+    inputSchema: AnalyzeContentInputSchema,
+    outputSchema: AnalyzeContentOutputSchema,
+  },
+  async input => {
+    const {output} = await prompt(input);
+    return output!;
+  }
+);
