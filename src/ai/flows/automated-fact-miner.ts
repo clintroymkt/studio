@@ -40,11 +40,14 @@ const prompt = ai.definePrompt({
   name: 'scrapeWebAndSummarizePrompt',
   input: {schema: ScrapeWebAndSummarizeInputSchema},
   output: {schema: ScrapeWebAndSummarizeOutputSchema},
-  prompt: `You are an AI agent that scrapes the web on a topic to extract relevant information from multiple sources.
+  prompt: `You are an AI agent that scrapes the web on a topic to extract relevant information from multiple REAL NEWS sources.
+  Prioritize well-known, reputable news outlets.
 
-  You will use the topic to search the web and extract relevant information from multiple sources.
+  You will use the topic to search the web and extract relevant information.
 
-  You will then create a summary of the information found on the web.
+  You will then create a summary of the information found on the web, citing the news sources you used.
+
+  If you cannot find any real news sources for the given topic, state that clearly in the summary and leave the sources array empty.
 
   Topic: {{{topic}}}
   Summary:`,
