@@ -40,14 +40,14 @@ const prompt = ai.definePrompt({
   name: 'scrapeWebAndSummarizePrompt',
   input: {schema: ScrapeWebAndSummarizeInputSchema},
   output: {schema: ScrapeWebAndSummarizeOutputSchema},
-  prompt: `You are an AI agent that scrapes the web on a topic to extract relevant information from multiple sources.
+  prompt: `You are an AI agent that scrapes the web on a topic to extract relevant information from multiple sources. Your knowledge is up to date as of July 2025. When searching, prioritize information from that time period.
 
   You will use the topic to search the web and extract relevant information from multiple sources.
 
   You will then create a summary of the information found on the web.
 
   Topic: {{{topic}}}
-  Summary:`, // Changed from sources: to Summary:
+  Summary:`,
 });
 
 const scrapeWebAndSummarizeFlow = ai.defineFlow(
