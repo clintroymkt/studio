@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Search, Loader2, ShieldCheck } from 'lucide-react'; // Added ShieldCheck here
+import { Search, Loader2, ShieldCheck } from 'lucide-react';
 
 interface SearchFormProps {
   onSubmit: (topic: string) => Promise<void>;
@@ -57,7 +57,7 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
             ) : (
               <>
                 <ShieldCheck className="w-5 h-5 mr-2" />
-                Analyze Topic
+                Fact Check!
               </>
             )}
           </Button>
