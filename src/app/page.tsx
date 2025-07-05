@@ -84,13 +84,13 @@ export default function VeracityVigilPage() {
   };
 
   return (
-    <div className="flex flex-col items-center min-h-screen p-4 pt-8 md:p-8 bg-background text-foreground font-body">
+    <div className="flex flex-col items-center min-h-screen p-4 pt-8 md:p-8 bg-gradient-to-br from-[#232033] to-[#16151E] text-foreground font-body">
       <Header />
       <main className="w-full max-w-3xl mt-8 space-y-6">
         <SearchForm onSubmit={handleAnalyzeTopic} isLoading={isLoading} />
 
         {isLoading && (
-          <div className="flex flex-col items-center justify-center p-8 space-y-3 text-center bg-card rounded-lg shadow-lg">
+          <div className="flex flex-col items-center justify-center p-8 space-y-3 text-center bg-card/80 backdrop-blur-sm rounded-lg shadow-lg">
             <Loader2 className="w-12 h-12 animate-spin text-primary" />
             <p className="text-xl font-semibold text-primary">Processing Request</p>
             <p className="text-muted-foreground">{currentStep}</p>
@@ -98,7 +98,7 @@ export default function VeracityVigilPage() {
         )}
 
         {error && !isLoading && (
-          <Alert variant="destructive" className="shadow-lg">
+          <Alert variant="destructive" className="shadow-lg bg-card/80 backdrop-blur-sm">
             <AlertTriangleIcon className="w-5 h-5" />
             <AlertTitle className="text-lg">Error During Analysis</AlertTitle>
             <AlertDescription>{error}</AlertDescription>
@@ -118,7 +118,7 @@ export default function VeracityVigilPage() {
           </>
         )}
       </main>
-      <footer className="py-10 mt-16 text-center text-muted-foreground">
+      <footer className="py-10 mt-16 text-center text-foreground/60">
         <p>&copy; {new Date().getFullYear()} Defacto. Harnessing AI for clarity.</p>
       </footer>
     </div>

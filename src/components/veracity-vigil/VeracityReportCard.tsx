@@ -28,7 +28,7 @@ export default function VeracityReportCard({ report, topic }: VeracityReportCard
   const likelihoodVisuals = getLikelihoodVisuals(report.likelihoodOfFakeNews);
 
   return (
-    <Card className="shadow-lg animate-in fade-in-50 duration-500">
+    <Card className="shadow-lg animate-in fade-in-50 duration-500 bg-card/60 backdrop-blur-sm border-white/10">
       <CardHeader>
         <div className="flex items-center gap-2 mb-1">
            <FileText className="w-6 h-6 text-primary" />

@@ -21,9 +21,9 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
   };
 
   return (
-    <Card className="shadow-lg">
+    <Card className="shadow-lg bg-card/60 backdrop-blur-sm border-white/10">
       <CardHeader>
-        <CardTitle className="text-2xl font-headline">Analyze a Topic</CardTitle>
+        <CardTitle className="text-2xl font-headline text-foreground">Analyze a Topic</CardTitle>
         <CardDescription>
           Enter a topic, keyword, or news headline to begin the veracity analysis.
         </CardDescription>
@@ -42,13 +42,13 @@ export default function SearchForm({ onSubmit, isLoading }: SearchFormProps) {
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 placeholder="e.g., 'recent political event' or paste a headline"
-                className="pl-10 text-base"
+                className="pl-10 text-base bg-foreground/10 border-none focus-visible:ring-primary text-foreground placeholder:text-muted-foreground"
                 disabled={isLoading}
                 aria-label="Topic or Keyword for analysis"
               />
             </div>
           </div>
-          <Button type="submit" className="w-full text-base" disabled={isLoading}>
+          <Button type="submit" className="w-full text-base bg-gradient-to-r from-accent to-primary text-primary-foreground hover:opacity-90 transition-opacity" disabled={isLoading}>
             {isLoading ? (
               <>
                 <Loader2 className="w-5 h-5 mr-2 animate-spin" />

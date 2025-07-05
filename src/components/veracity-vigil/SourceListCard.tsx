@@ -16,7 +16,7 @@ export default function SourceListCard({ sources }: SourceListCardProps) {
   };
 
   return (
-    <Card className="shadow-lg animate-in fade-in-50 duration-700">
+    <Card className="shadow-lg animate-in fade-in-50 duration-700 bg-card/60 backdrop-blur-sm border-white/10">
       <CardHeader>
         <div className="flex items-center gap-2 mb-1">
           <BookOpen className="w-6 h-6 text-primary" />
