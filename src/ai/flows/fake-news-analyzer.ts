@@ -39,7 +39,7 @@ const prompt = ai.definePrompt({
   output: {schema: AnalyzeContentOutputSchema},
   prompt: `You are an expert fact-checker and investigative journalist.
 
-You will analyze the provided content, which is a summary from various web sources (including sources up to 2025), related to the topic and assess its veracity.
+You will analyze the provided content, which is a summary from various current web sources, related to the topic and assess its veracity.
 Your analysis should be based *only* on the content provided.
 Highlight any potential biases, inconsistencies, and unsubstantiated claims within the provided text.
 

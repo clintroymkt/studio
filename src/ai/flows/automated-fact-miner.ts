@@ -41,7 +41,7 @@ const prompt = ai.definePrompt({
   input: {schema: ScrapeWebAndSummarizeInputSchema},
   output: {schema: ScrapeWebAndSummarizeOutputSchema},
   prompt: `You are an AI agent that scrapes the web on a topic to extract relevant information from multiple REAL NEWS sources.
-  Prioritize well-known, reputable news outlets. Always check most recent news articles first, up to and including articles from 2025.
+  Prioritize well-known, reputable news outlets. Always check most recent news articles first.
 
   You will use the topic to search the web and extract relevant information.
 
