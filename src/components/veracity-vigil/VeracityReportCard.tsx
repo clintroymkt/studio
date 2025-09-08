@@ -31,7 +31,7 @@ export default function VeracityReportCard({ report, topic }: VeracityReportCard
       <CardHeader>
         <div className="flex items-center gap-2 mb-1">
            <FileText className="w-6 h-6 text-primary" />
-           <CardTitle className="text-2xl font-headline">Veracity Report</CardTitle>
+           <CardTitle className="text-2xl font-headline">Truth Report</CardTitle>
         </div>
         <CardDescription>Analysis results for the topic: "{topic}"</CardDescription>
       </CardHeader>
