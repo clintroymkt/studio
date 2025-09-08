@@ -24,8 +24,8 @@ const AnalyzeContentOutputSchema = z.object({
       'An assessment of the veracity of the content, highlighting potential biases, inconsistencies, and unsubstantiated claims.'
     ),
   likelihoodOfFakeNews: z
-    .string()
-    .describe('An assessment of the likelihood that the content is fake news.'),
+    .number()
+    .describe('A percentage (0-100) assessing the likelihood that the content is fake news.'),
 });
 export type AnalyzeContentOutput = z.infer<typeof AnalyzeContentOutputSchema>;
 
@@ -43,7 +43,7 @@ You will analyze the provided content, which is a summary from various web sourc
 Your analysis should be based *only* on the content provided.
 Highlight any potential biases, inconsistencies, and unsubstantiated claims within the provided text.
 
-Based on your analysis of the content, determine the likelihood that it represents fake news.
+Based on your analysis of the content, determine the likelihood that it represents fake news and provide it as a percentage from 0 to 100.
 
 Topic: {{{topic}}}
 Content: {{{content}}}

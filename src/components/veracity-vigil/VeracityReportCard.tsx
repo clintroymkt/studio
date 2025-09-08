@@ -1,6 +1,6 @@
 import type { AnalyzeContentOutput } from '@/ai/flows/fake-news-analyzer';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 import { FileText, AlertCircle, CheckCircle2, Info } from 'lucide-react';
 
 interface VeracityReportCardProps {
@@ -8,19 +8,18 @@ interface VeracityReportCardProps {
   topic: string;
 }
 
-// Helper function to determine badge variant and icon based on likelihood string
-const getLikelihoodVisuals = (likelihood: string): { variant: "default" | "secondary" | "destructive" | "outline", icon: React.ReactNode, colorClass: string } => {
-  const lowerLikelihood = likelihood.toLowerCase();
-  if (lowerLikelihood.includes("high") || lowerLikelihood.includes("likely") || lowerLikelihood.includes("strong")) {
-    return { variant: "destructive", icon: <AlertCircle className="w-4 h-4 mr-1" />, colorClass: "text-destructive-foreground bg-destructive" };
+// Helper function to determine visuals based on percentage
+const getLikelihoodVisuals = (percentage: number): { primaryHsl: string, color: string, icon: React.ReactNode, label: string } => {
+  if (percentage > 70) {
+    return { primaryHsl: '0 84.2% 60.2%', color: 'hsl(var(--destructive))', icon: <AlertCircle className="w-5 h-5" style={{color: 'hsl(var(--destructive))'}} />, label: "High Likelihood" };
   }
-  if (lowerLikelihood.includes("low") || lowerLikelihood.includes("unlikely")) {
-    return { variant: "default", icon: <CheckCircle2 className="w-4 h-4 mr-1" />, colorClass: "text-primary-foreground bg-primary" };
+  if (percentage < 30) {
+    return { primaryHsl: '190 33% 41%', color: 'hsl(var(--primary))', icon: <CheckCircle2 className="w-5 h-5" style={{color: 'hsl(var(--primary))'}} />, label: "Low Likelihood" };
   }
-  if (lowerLikelihood.includes("moderate") || lowerLikelihood.includes("medium") || lowerLikelihood.includes("possible")) {
-    return { variant: "secondary", icon: <Info className="w-4 h-4 mr-1" />, colorClass: "text-accent-foreground bg-accent" };
+  if (percentage >= 30 && percentage <= 70) {
+     return { primaryHsl: '21 66% 51%', color: 'hsl(var(--accent))', icon: <Info className="w-5 h-5" style={{color: 'hsl(var(--accent))'}} />, label: "Moderate Likelihood" };
   }
-  return { variant: "outline", icon: <FileText className="w-4 h-4 mr-1" />, colorClass: "text-foreground border-border" };
+  return { primaryHsl: '240 3.8% 46.1%', color: 'hsl(var(--muted-foreground))', icon: <FileText className="w-5 h-5" />, label: "Analysis Result" };
 };
 
 
@@ -38,11 +37,15 @@ export default function VeracityReportCard({ report, topic }: VeracityReportCard
       </CardHeader>
       <CardContent className="space-y-6">
         <div>
-          <h3 className="mb-2 text-lg font-semibold text-primary">Likelihood of Misinformation</h3>
-          <Badge variant={likelihoodVisuals.variant} className={`px-3 py-1 text-sm ${likelihoodVisuals.colorClass} flex items-center w-fit`}>
-            {likelihoodVisuals.icon}
-            {report.likelihoodOfFakeNews}
-          </Badge>
+          <h3 className="mb-3 text-lg font-semibold text-primary">Likelihood of Misinformation</h3>
+          <div className="flex items-center gap-4">
+             {likelihoodVisuals.icon}
+            <div className="flex-grow">
+               <Progress value={report.likelihoodOfFakeNews} className="h-3" style={{'--primary': likelihoodVisuals.primaryHsl} as React.CSSProperties} />
+            </div>
+            <span className="text-xl font-bold" style={{color: likelihoodVisuals.color}}>{report.likelihoodOfFakeNews}%</span>
+          </div>
+           <p className="mt-2 text-sm text-muted-foreground">{likelihoodVisuals.label}</p>
         </div>
         <div>
           <h3 className="mb-2 text-lg font-semibold text-primary">Veracity Assessment</h3>
